@@ -14,6 +14,12 @@ When running the TimeNode you may notice a lot of incoming messages (logs) shown
 
 * **INFO [address] Claiming: Skipped - Account is busy** - this indicates that all Ethereum accounts used by TimeNode waiting for transactions to be mined thus we need to wait for their availability
 
+* **INFO [address] Claiming: Skipped - Transaction not profitable.** - this indicates that the transaction that is being claimed is not profitable for the TimeNode to claim. Bounties gained by executing this transaction are lower than the cost of claiming/execution. This setting can be adjusted using the `minProfitability` setting in the TimeNode Economic Strategy.
+
+* **INFO [address] Claiming: Skipped - Not enough balance to claim.** - this indicates that the balance the TimeNode has is lower than the `minBalance` set in the Economic Strategy. This setting can be adjusted using the `minBalance` setting in the TimeNode Economic Strategy.
+
+* **INFO [address] Claiming: Skipped - The transaction deposit is too high.** - this indicates that the deposit t being requested by the transaction is higher than what is set in the TimeNode settings. `maxDeposit` is 1 ETH by default but can be overwritten using the `maxDeposit` setting in the TimeNode Economic Strategy.
+
 * **ERROR [address] Claiming: Transaction already claimed** - this indicates that TimeNode attempted to claim transaction but we lost the "race" and thus our transaction failed. _This happens because information about pending transactions is imperfect and is depending on node connectivity, before attempting the claiming TimeNode is checking the txpool, tx status in order to avoid such situations, still this cannot be guaranteed to have 100% success rate._
 
 ### Execution
